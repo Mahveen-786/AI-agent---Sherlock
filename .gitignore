@@ -45,3 +45,20 @@ tests/.excluded_sites
 
 # Vim swap files
 *.swp
+
+# Local Python environments and caches
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+__pycache__/
+*.py[cod]
+
+# Local IDE and OS files
+.vscode/
+.idea/
+.DS_Store
