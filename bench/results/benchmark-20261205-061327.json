@@ -1,0 +1,1111 @@
+{
+  "environment": {
+    "python": "3.14.4",
+    "python_executable": "/home/mahveen/sherlock-project/sherlock/.venv/bin/python",
+    "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+    "system": "Linux",
+    "machine": "x86_64",
+    "cpu_count": 12,
+    "wsl2": true,
+    "dependencies": {
+      "aiohttp": "3.14.5",
+      "httpx": "0.29.0",
+      "requests": "2.34.2",
+      "requests-futures": "1.1.0",
+      "PySocks": "1.7.1"
+    },
+    "engine_source_commits": {
+      "aiohttp": "b832e368197986b18e9d252174e99eebfef74bca",
+      "httpx": "3f4664c69ee9ef215373d631f549c11b57215e8c"
+    },
+    "peak_rss_method": "Linux /proc/<pid>/status VmHWM, kB (KiB)"
+  },
+  "methodology": {
+    "server": "bench/mock_server_ext.py in a separate process",
+    "server_cpu_memory_separate": true,
+    "warmup": "one discarded fresh subprocess per engine/case",
+    "repetitions": 5,
+    "fresh_subprocess_per_repetition": true,
+    "max_workers": 20,
+    "timeout_seconds": 5.0,
+    "workloads": [
+      {
+        "size": 20,
+        "delay_ms": 50
+      },
+      {
+        "size": 40,
+        "delay_ms": 200
+      },
+      {
+        "size": 40,
+        "delay_ms": 500
+      }
+    ],
+    "response_error_rate": "10% HTTP 503 in benchmark sequence"
+  },
+  "cases": [
+    {
+      "engine": "threads",
+      "workload_size": 20,
+      "server_delay_ms": 50,
+      "warmup": {
+        "warmup_returncode": 0,
+        "warmup_stderr": ""
+      },
+      "samples": [
+        {
+          "engine": "threads",
+          "wall_seconds": 0.2169749290001164,
+          "throughput_rps": 92.17654819460395,
+          "mean_latency_seconds": 0.05060705,
+          "p95_latency_seconds": 0.059564000000000006,
+          "successful_responses": 18,
+          "errors": 0,
+          "result_order_consistent": true,
+          "body_consistency_count": 20,
+          "peak_rss_kib": 35712
+        },
+        {
+          "engine": "threads",
+          "wall_seconds": 0.2155562610000743,
+          "throughput_rps": 92.78320150484103,
+          "mean_latency_seconds": 0.05078765,
+          "p95_latency_seconds": 0.05974905,
+          "successful_responses": 18,
+          "errors": 0,
+          "result_order_consistent": true,
+          "body_consistency_count": 20,
+          "peak_rss_kib": 35724
+        },
+        {
+          "engine": "threads",
+          "wall_seconds": 0.2098024299998542,
+          "throughput_rps": 95.32778052196011,
+          "mean_latency_seconds": 0.0486649,
+          "p95_latency_seconds": 0.055905949999999996,
+          "successful_responses": 18,
+          "errors": 0,
+          "result_order_consistent": true,
+          "body_consistency_count": 20,
+          "peak_rss_kib": 35836
+        },
+        {
+          "engine": "threads",
+          "wall_seconds": 0.2234207989999959,
+          "throughput_rps": 89.51718053787985,
+          "mean_latency_seconds": 0.05012555,
+          "p95_latency_seconds": 0.05812495,
+          "successful_responses": 18,
+          "errors": 0,
+          "result_order_consistent": true,
+          "body_consistency_count": 20,
+          "peak_rss_kib": 35824
+        },
+        {
+          "engine": "threads",
+          "wall_seconds": 0.2279843860001165,
+          "throughput_rps": 87.72530588998222,
+          "mean_latency_seconds": 0.05226385,
+          "p95_latency_seconds": 0.061725,
+          "successful_responses": 18,
+          "errors": 0,
+          "result_order_consistent": true,
+          "body_consistency_count": 20,
+          "peak_rss_kib": 35732
+        }
+      ],
+      "failures": [],
+      "summary": {
+        "wall_seconds": {
+          "median": 0.2169749290001164,
+          "min": 0.2098024299998542,
+          "max": 0.2279843860001165,
+          "spread": 0.01818195600026229
+        },
+        "throughput_rps": {
+          "median": 92.17654819460395,
+          "min": 87.72530588998222,
+          "max": 95.32778052196011,
+          "spread": 7.602474631977884
+        },
+        "mean_latency_seconds": {
+          "median": 0.05060705,
+          "min": 0.0486649,
+          "max": 0.05226385,
+          "spread": 0.0035989500000000035
+        },
+        "p95_latency_seconds": {
+          "median": 0.059564000000000006,
+          "min": 0.055905949999999996,
+          "max": 0.061725,
+          "spread": 0.005819050000000006
+        },
+        "successful_responses": {
+          "median": 18,
+          "min": 18,
+          "max": 18,
+          "spread": 0
+        },
+        "errors": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "spread": 0
+        },
+        "peak_rss_kib": {
+          "median": 35732,
+          "min": 35712,
+          "max": 35836,
+          "spread": 124
+        },
+        "result_order_consistent": true,
+        "body_consistency_count_median": 20
+      }
+    },
+    {
+      "engine": "aiohttp",
+      "workload_size": 20,
+      "server_delay_ms": 50,
+      "warmup": {
+        "warmup_returncode": 0,
+        "warmup_stderr": ""
+      },
+      "samples": [
+        {
+          "engine": "aiohttp",
+          "wall_seconds": 0.24491756899988104,
+          "throughput_rps": 81.66012786126305,
+          "mean_latency_seconds": 0.0523858,
+          "p95_latency_seconds": 0.058380150000000006,
+          "successful_responses": 18,
+          "errors": 0,
+          "result_order_consistent": true,
+          "body_consistency_count": 20,
+          "peak_rss_kib": 42824
+        },
+        {
+          "engine": "aiohttp",
+          "wall_seconds": 0.24930526900016048,
+          "throughput_rps": 80.22293343502149,
+          "mean_latency_seconds": 0.05232995,
+          "p95_latency_seconds": 0.05785775,
+          "successful_responses": 18,
+          "errors": 0,
+          "result_order_consistent": true,
+          "body_consistency_count": 20,
+          "peak_rss_kib": 42752
+        },
+        {
+          "engine": "aiohttp",
+          "wall_seconds": 0.2682868159999998,
+          "throughput_rps": 74.54708471399509,
+          "mean_latency_seconds": 0.053206500000000004,
+          "p95_latency_seconds": 0.0599356,
+          "successful_responses": 18,
+          "errors": 0,
+          "result_order_consistent": true,
+          "body_consistency_count": 20,
+          "peak_rss_kib": 42616
+        },
+        {
+          "engine": "aiohttp",
+          "wall_seconds": 0.2636635059998298,
+          "throughput_rps": 75.8542594818295,
+          "mean_latency_seconds": 0.051749500000000004,
+          "p95_latency_seconds": 0.0579743,
+          "successful_responses": 18,
+          "errors": 0,
+          "result_order_consistent": true,
+          "body_consistency_count": 20,
+          "peak_rss_kib": 42560
+        },
+        {
+          "engine": "aiohttp",
+          "wall_seconds": 0.24781821699980355,
+          "throughput_rps": 80.70431722949509,
+          "mean_latency_seconds": 0.05198735,
+          "p95_latency_seconds": 0.05911285,
+          "successful_responses": 18,
+          "errors": 0,
+          "result_order_consistent": true,
+          "body_consistency_count": 20,
+          "peak_rss_kib": 42580
+        }
+      ],
+      "failures": [],
+      "summary": {
+        "wall_seconds": {
+          "median": 0.24930526900016048,
+          "min": 0.24491756899988104,
+          "max": 0.2682868159999998,
+          "spread": 0.023369247000118776
+        },
+        "throughput_rps": {
+          "median": 80.22293343502149,
+          "min": 74.54708471399509,
+          "max": 81.66012786126305,
+          "spread": 7.113043147267959
+        },
+        "mean_latency_seconds": {
+          "median": 0.05232995,
+          "min": 0.051749500000000004,
+          "max": 0.053206500000000004,
+          "spread": 0.001457
+        },
+        "p95_latency_seconds": {
+          "median": 0.058380150000000006,
+          "min": 0.05785775,
+          "max": 0.0599356,
+          "spread": 0.002077849999999999
+        },
+        "successful_responses": {
+          "median": 18,
+          "min": 18,
+          "max": 18,
+          "spread": 0
+        },
+        "errors": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "spread": 0
+        },
+        "peak_rss_kib": {
+          "median": 42616,
+          "min": 42560,
+          "max": 42824,
+          "spread": 264
+        },
+        "result_order_consistent": true,
+        "body_consistency_count_median": 20
+      }
+    },
+    {
+      "engine": "httpx",
+      "workload_size": 20,
+      "server_delay_ms": 50,
+      "warmup": {
+        "warmup_returncode": 0,
+        "warmup_stderr": ""
+      },
+      "samples": [
+        {
+          "engine": "httpx",
+          "wall_seconds": 0.2709972600000583,
+          "throughput_rps": 73.80148419211211,
+          "mean_latency_seconds": 0.08020065,
+          "p95_latency_seconds": 0.08795735000000003,
+          "successful_responses": 18,
+          "errors": 0,
+          "result_order_consistent": true,
+          "body_consistency_count": 20,
+          "peak_rss_kib": 38196
+        },
+        {
+          "engine": "httpx",
+          "wall_seconds": 0.2455924490000143,
+          "throughput_rps": 81.43572850645272,
+          "mean_latency_seconds": 0.08294245,
+          "p95_latency_seconds": 0.09010095000000001,
+          "successful_responses": 18,
+          "errors": 0,
+          "result_order_consistent": true,
+          "body_consistency_count": 20,
+          "peak_rss_kib": 38140
+        },
+        {
+          "engine": "httpx",
+          "wall_seconds": 0.25427350900008605,
+          "throughput_rps": 78.65546072278111,
+          "mean_latency_seconds": 0.0785146,
+          "p95_latency_seconds": 0.08727540000000002,
+          "successful_responses": 18,
+          "errors": 0,
+          "result_order_consistent": true,
+          "body_consistency_count": 20,
+          "peak_rss_kib": 38248
+        },
+        {
+          "engine": "httpx",
+          "wall_seconds": 0.2575418010001158,
+          "throughput_rps": 77.6572964945252,
+          "mean_latency_seconds": 0.07466155,
+          "p95_latency_seconds": 0.08305355000000002,
+          "successful_responses": 18,
+          "errors": 0,
+          "result_order_consistent": true,
+          "body_consistency_count": 20,
+          "peak_rss_kib": 38140
+        },
+        {
+          "engine": "httpx",
+          "wall_seconds": 0.25764607200017053,
+          "throughput_rps": 77.62586809391281,
+          "mean_latency_seconds": 0.07773955,
+          "p95_latency_seconds": 0.08628975000000003,
+          "successful_responses": 18,
+          "errors": 0,
+          "result_order_consistent": true,
+          "body_consistency_count": 20,
+          "peak_rss_kib": 38240
+        }
+      ],
+      "failures": [],
+      "summary": {
+        "wall_seconds": {
+          "median": 0.2575418010001158,
+          "min": 0.2455924490000143,
+          "max": 0.2709972600000583,
+          "spread": 0.025404811000043992
+        },
+        "throughput_rps": {
+          "median": 77.6572964945252,
+          "min": 73.80148419211211,
+          "max": 81.43572850645272,
+          "spread": 7.634244314340606
+        },
+        "mean_latency_seconds": {
+          "median": 0.0785146,
+          "min": 0.07466155,
+          "max": 0.08294245,
+          "spread": 0.008280900000000008
+        },
+        "p95_latency_seconds": {
+          "median": 0.08727540000000002,
+          "min": 0.08305355000000002,
+          "max": 0.09010095000000001,
+          "spread": 0.007047399999999995
+        },
+        "successful_responses": {
+          "median": 18,
+          "min": 18,
+          "max": 18,
+          "spread": 0
+        },
+        "errors": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "spread": 0
+        },
+        "peak_rss_kib": {
+          "median": 38196,
+          "min": 38140,
+          "max": 38248,
+          "spread": 108
+        },
+        "result_order_consistent": true,
+        "body_consistency_count_median": 20
+      }
+    },
+    {
+      "engine": "threads",
+      "workload_size": 40,
+      "server_delay_ms": 200,
+      "warmup": {
+        "warmup_returncode": 0,
+        "warmup_stderr": ""
+      },
+      "samples": [
+        {
+          "engine": "threads",
+          "wall_seconds": 0.5787771079999402,
+          "throughput_rps": 69.11123374977045,
+          "mean_latency_seconds": 0.18394459999999999,
+          "p95_latency_seconds": 0.2067899,
+          "successful_responses": 36,
+          "errors": 0,
+          "result_order_consistent": true,
+          "body_consistency_count": 40,
+          "peak_rss_kib": 36160
+        },
+        {
+          "engine": "threads",
+          "wall_seconds": 0.5512366930001917,
+          "throughput_rps": 72.56410995119676,
+          "mean_latency_seconds": 0.18444197499999998,
+          "p95_latency_seconds": 0.20795600000000003,
+          "successful_responses": 36,
+          "errors": 0,
+          "result_order_consistent": true,
+          "body_consistency_count": 40,
+          "peak_rss_kib": 36136
+        },
+        {
+          "engine": "threads",
+          "wall_seconds": 0.5784597759998178,
+          "throughput_rps": 69.14914685444369,
+          "mean_latency_seconds": 0.1849583,
+          "p95_latency_seconds": 0.20963800000000002,
+          "successful_responses": 36,
+          "errors": 0,
+          "result_order_consistent": true,
+          "body_consistency_count": 40,
+          "peak_rss_kib": 36256
+        },
+        {
+          "engine": "threads",
+          "wall_seconds": 0.5587351139997736,
+          "throughput_rps": 71.59027417062642,
+          "mean_latency_seconds": 0.18535390000000002,
+          "p95_latency_seconds": 0.21172739999999998,
+          "successful_responses": 36,
+          "errors": 0,
+          "result_order_consistent": true,
+          "body_consistency_count": 40,
+          "peak_rss_kib": 36072
+        },
+        {
+          "engine": "threads",
+          "wall_seconds": 0.5680040000002009,
+          "throughput_rps": 70.4220392813886,
+          "mean_latency_seconds": 0.1858177,
+          "p95_latency_seconds": 0.21467465,
+          "successful_responses": 36,
+          "errors": 0,
+          "result_order_consistent": true,
+          "body_consistency_count": 40,
+          "peak_rss_kib": 36204
+        }
+      ],
+      "failures": [],
+      "summary": {
+        "wall_seconds": {
+          "median": 0.5680040000002009,
+          "min": 0.5512366930001917,
+          "max": 0.5787771079999402,
+          "spread": 0.027540414999748464
+        },
+        "throughput_rps": {
+          "median": 70.4220392813886,
+          "min": 69.11123374977045,
+          "max": 72.56410995119676,
+          "spread": 3.4528762014263066
+        },
+        "mean_latency_seconds": {
+          "median": 0.1849583,
+          "min": 0.18394459999999999,
+          "max": 0.1858177,
+          "spread": 0.0018731000000000164
+        },
+        "p95_latency_seconds": {
+          "median": 0.20963800000000002,
+          "min": 0.2067899,
+          "max": 0.21467465,
+          "spread": 0.007884749999999996
+        },
+        "successful_responses": {
+          "median": 36,
+          "min": 36,
+          "max": 36,
+          "spread": 0
+        },
+        "errors": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "spread": 0
+        },
+        "peak_rss_kib": {
+          "median": 36160,
+          "min": 36072,
+          "max": 36256,
+          "spread": 184
+        },
+        "result_order_consistent": true,
+        "body_consistency_count_median": 40
+      }
+    },
+    {
+      "engine": "aiohttp",
+      "workload_size": 40,
+      "server_delay_ms": 200,
+      "warmup": {
+        "warmup_returncode": 0,
+        "warmup_stderr": ""
+      },
+      "samples": [
+        {
+          "engine": "aiohttp",
+          "wall_seconds": 0.6102645820001271,
+          "throughput_rps": 65.54534079120401,
+          "mean_latency_seconds": 0.279410175,
+          "p95_latency_seconds": 0.40936815000000004,
+          "successful_responses": 36,
+          "errors": 0,
+          "result_order_consistent": true,
+          "body_consistency_count": 40,
+          "peak_rss_kib": 42844
+        },
+        {
+          "engine": "aiohttp",
+          "wall_seconds": 0.5877773379997961,
+          "throughput_rps": 68.05298097425776,
+          "mean_latency_seconds": 0.278427075,
+          "p95_latency_seconds": 0.41000075,
+          "successful_responses": 36,
+          "errors": 0,
+          "result_order_consistent": true,
+          "body_consistency_count": 40,
+          "peak_rss_kib": 42740
+        },
+        {
+          "engine": "aiohttp",
+          "wall_seconds": 0.6055658540003606,
+          "throughput_rps": 66.05392251851801,
+          "mean_latency_seconds": 0.278693425,
+          "p95_latency_seconds": 0.40921595000000005,
+          "successful_responses": 36,
+          "errors": 0,
+          "result_order_consistent": true,
+          "body_consistency_count": 40,
+          "peak_rss_kib": 42756
+        },
+        {
+          "engine": "aiohttp",
+          "wall_seconds": 0.5859645519999503,
+          "throughput_rps": 68.26351502574065,
+          "mean_latency_seconds": 0.2785032,
+          "p95_latency_seconds": 0.41007760000000004,
+          "successful_responses": 36,
+          "errors": 0,
+          "result_order_consistent": true,
+          "body_consistency_count": 40,
+          "peak_rss_kib": 42624
+        },
+        {
+          "engine": "aiohttp",
+          "wall_seconds": 0.609556185999736,
+          "throughput_rps": 65.62151433898715,
+          "mean_latency_seconds": 0.277300975,
+          "p95_latency_seconds": 0.40865585,
+          "successful_responses": 36,
+          "errors": 0,
+          "result_order_consistent": true,
+          "body_consistency_count": 40,
+          "peak_rss_kib": 42888
+        }
+      ],
+      "failures": [],
+      "summary": {
+        "wall_seconds": {
+          "median": 0.6055658540003606,
+          "min": 0.5859645519999503,
+          "max": 0.6102645820001271,
+          "spread": 0.024300030000176776
+        },
+        "throughput_rps": {
+          "median": 66.05392251851801,
+          "min": 65.54534079120401,
+          "max": 68.26351502574065,
+          "spread": 2.718174234536633
+        },
+        "mean_latency_seconds": {
+          "median": 0.2785032,
+          "min": 0.277300975,
+          "max": 0.279410175,
+          "spread": 0.0021091999999999778
+        },
+        "p95_latency_seconds": {
+          "median": 0.40936815000000004,
+          "min": 0.40865585,
+          "max": 0.41007760000000004,
+          "spread": 0.001421750000000055
+        },
+        "successful_responses": {
+          "median": 36,
+          "min": 36,
+          "max": 36,
+          "spread": 0
+        },
+        "errors": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "spread": 0
+        },
+        "peak_rss_kib": {
+          "median": 42756,
+          "min": 42624,
+          "max": 42888,
+          "spread": 264
+        },
+        "result_order_consistent": true,
+        "body_consistency_count_median": 40
+      }
+    },
+    {
+      "engine": "httpx",
+      "workload_size": 40,
+      "server_delay_ms": 200,
+      "warmup": {
+        "warmup_returncode": 0,
+        "warmup_stderr": ""
+      },
+      "samples": [
+        {
+          "engine": "httpx",
+          "wall_seconds": 0.6656757759997163,
+          "throughput_rps": 60.08931290901751,
+          "mean_latency_seconds": 0.321774075,
+          "p95_latency_seconds": 0.48667005,
+          "successful_responses": 36,
+          "errors": 0,
+          "result_order_consistent": true,
+          "body_consistency_count": 40,
+          "peak_rss_kib": 38516
+        },
+        {
+          "engine": "httpx",
+          "wall_seconds": 0.6891064030000962,
+          "throughput_rps": 58.046188260413565,
+          "mean_latency_seconds": 0.3217155,
+          "p95_latency_seconds": 0.48682835,
+          "successful_responses": 36,
+          "errors": 0,
+          "result_order_consistent": true,
+          "body_consistency_count": 40,
+          "peak_rss_kib": 38344
+        },
+        {
+          "engine": "httpx",
+          "wall_seconds": 0.6899699810001039,
+          "throughput_rps": 57.97353667766885,
+          "mean_latency_seconds": 0.35822995,
+          "p95_latency_seconds": 0.52572615,
+          "successful_responses": 36,
+          "errors": 0,
+          "result_order_consistent": true,
+          "body_consistency_count": 40,
+          "peak_rss_kib": 38448
+        },
+        {
+          "engine": "httpx",
+          "wall_seconds": 0.7061912239996673,
+          "throughput_rps": 56.641882029418774,
+          "mean_latency_seconds": 0.320434775,
+          "p95_latency_seconds": 0.4778685,
+          "successful_responses": 36,
+          "errors": 0,
+          "result_order_consistent": true,
+          "body_consistency_count": 40,
+          "peak_rss_kib": 38264
+        },
+        {
+          "engine": "httpx",
+          "wall_seconds": 0.672947999000371,
+          "throughput_rps": 59.439956816006436,
+          "mean_latency_seconds": 0.323284175,
+          "p95_latency_seconds": 0.49583639999999995,
+          "successful_responses": 36,
+          "errors": 0,
+          "result_order_consistent": true,
+          "body_consistency_count": 40,
+          "peak_rss_kib": 38372
+        }
+      ],
+      "failures": [],
+      "summary": {
+        "wall_seconds": {
+          "median": 0.6891064030000962,
+          "min": 0.6656757759997163,
+          "max": 0.7061912239996673,
+          "spread": 0.04051544799995099
+        },
+        "throughput_rps": {
+          "median": 58.046188260413565,
+          "min": 56.641882029418774,
+          "max": 60.08931290901751,
+          "spread": 3.447430879598734
+        },
+        "mean_latency_seconds": {
+          "median": 0.321774075,
+          "min": 0.320434775,
+          "max": 0.35822995,
+          "spread": 0.037795175000000014
+        },
+        "p95_latency_seconds": {
+          "median": 0.48682835,
+          "min": 0.4778685,
+          "max": 0.52572615,
+          "spread": 0.04785765000000003
+        },
+        "successful_responses": {
+          "median": 36,
+          "min": 36,
+          "max": 36,
+          "spread": 0
+        },
+        "errors": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "spread": 0
+        },
+        "peak_rss_kib": {
+          "median": 38372,
+          "min": 38264,
+          "max": 38516,
+          "spread": 252
+        },
+        "result_order_consistent": true,
+        "body_consistency_count_median": 40
+      }
+    },
+    {
+      "engine": "threads",
+      "workload_size": 40,
+      "server_delay_ms": 500,
+      "warmup": {
+        "warmup_returncode": 0,
+        "warmup_stderr": ""
+      },
+      "samples": [
+        {
+          "engine": "threads",
+          "wall_seconds": 1.1655239760002587,
+          "throughput_rps": 34.3193283224155,
+          "mean_latency_seconds": 0.456340025,
+          "p95_latency_seconds": 0.51746375,
+          "successful_responses": 36,
+          "errors": 0,
+          "result_order_consistent": true,
+          "body_consistency_count": 40,
+          "peak_rss_kib": 36232
+        },
+        {
+          "engine": "threads",
+          "wall_seconds": 1.1789180870000564,
+          "throughput_rps": 33.9294141307021,
+          "mean_latency_seconds": 0.45423827499999997,
+          "p95_latency_seconds": 0.5063568,
+          "successful_responses": 36,
+          "errors": 0,
+          "result_order_consistent": true,
+          "body_consistency_count": 40,
+          "peak_rss_kib": 36156
+        },
+        {
+          "engine": "threads",
+          "wall_seconds": 1.1713682600002358,
+          "throughput_rps": 34.1480995908084,
+          "mean_latency_seconds": 0.45559087500000006,
+          "p95_latency_seconds": 0.51257375,
+          "successful_responses": 36,
+          "errors": 0,
+          "result_order_consistent": true,
+          "body_consistency_count": 40,
+          "peak_rss_kib": 36064
+        },
+        {
+          "engine": "threads",
+          "wall_seconds": 1.1705788939998456,
+          "throughput_rps": 34.17112695695441,
+          "mean_latency_seconds": 0.45842525,
+          "p95_latency_seconds": 0.5185900499999999,
+          "successful_responses": 36,
+          "errors": 0,
+          "result_order_consistent": true,
+          "body_consistency_count": 40,
+          "peak_rss_kib": 36128
+        },
+        {
+          "engine": "threads",
+          "wall_seconds": 1.1733037819999481,
+          "throughput_rps": 34.091767719199055,
+          "mean_latency_seconds": 0.455079825,
+          "p95_latency_seconds": 0.5117805999999999,
+          "successful_responses": 36,
+          "errors": 0,
+          "result_order_consistent": true,
+          "body_consistency_count": 40,
+          "peak_rss_kib": 36228
+        }
+      ],
+      "failures": [],
+      "summary": {
+        "wall_seconds": {
+          "median": 1.1713682600002358,
+          "min": 1.1655239760002587,
+          "max": 1.1789180870000564,
+          "spread": 0.013394110999797704
+        },
+        "throughput_rps": {
+          "median": 34.1480995908084,
+          "min": 33.9294141307021,
+          "max": 34.3193283224155,
+          "spread": 0.3899141917134017
+        },
+        "mean_latency_seconds": {
+          "median": 0.45559087500000006,
+          "min": 0.45423827499999997,
+          "max": 0.45842525,
+          "spread": 0.004186975000000037
+        },
+        "p95_latency_seconds": {
+          "median": 0.51257375,
+          "min": 0.5063568,
+          "max": 0.5185900499999999,
+          "spread": 0.012233249999999862
+        },
+        "successful_responses": {
+          "median": 36,
+          "min": 36,
+          "max": 36,
+          "spread": 0
+        },
+        "errors": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "spread": 0
+        },
+        "peak_rss_kib": {
+          "median": 36156,
+          "min": 36064,
+          "max": 36232,
+          "spread": 168
+        },
+        "result_order_consistent": true,
+        "body_consistency_count_median": 40
+      }
+    },
+    {
+      "engine": "aiohttp",
+      "workload_size": 40,
+      "server_delay_ms": 500,
+      "warmup": {
+        "warmup_returncode": 0,
+        "warmup_stderr": ""
+      },
+      "samples": [
+        {
+          "engine": "aiohttp",
+          "wall_seconds": 1.1967132770000717,
+          "throughput_rps": 33.42488194020229,
+          "mean_latency_seconds": 0.6839719,
+          "p95_latency_seconds": 1.01090445,
+          "successful_responses": 36,
+          "errors": 0,
+          "result_order_consistent": true,
+          "body_consistency_count": 40,
+          "peak_rss_kib": 42892
+        },
+        {
+          "engine": "aiohttp",
+          "wall_seconds": 1.2139928420001525,
+          "throughput_rps": 32.94912343477802,
+          "mean_latency_seconds": 0.684027575,
+          "p95_latency_seconds": 1.0114514000000001,
+          "successful_responses": 36,
+          "errors": 0,
+          "result_order_consistent": true,
+          "body_consistency_count": 40,
+          "peak_rss_kib": 42668
+        },
+        {
+          "engine": "aiohttp",
+          "wall_seconds": 1.222988107999754,
+          "throughput_rps": 32.70677755437998,
+          "mean_latency_seconds": 0.686774225,
+          "p95_latency_seconds": 1.0142934000000001,
+          "successful_responses": 36,
+          "errors": 0,
+          "result_order_consistent": true,
+          "body_consistency_count": 40,
+          "peak_rss_kib": 42720
+        },
+        {
+          "engine": "aiohttp",
+          "wall_seconds": 1.2098989229998551,
+          "throughput_rps": 33.06061294841304,
+          "mean_latency_seconds": 0.685304725,
+          "p95_latency_seconds": 1.0118267,
+          "successful_responses": 36,
+          "errors": 0,
+          "result_order_consistent": true,
+          "body_consistency_count": 40,
+          "peak_rss_kib": 42804
+        },
+        {
+          "engine": "aiohttp",
+          "wall_seconds": 1.1908174260001942,
+          "throughput_rps": 33.59037172839749,
+          "mean_latency_seconds": 0.683583025,
+          "p95_latency_seconds": 1.0102943500000001,
+          "successful_responses": 36,
+          "errors": 0,
+          "result_order_consistent": true,
+          "body_consistency_count": 40,
+          "peak_rss_kib": 42628
+        }
+      ],
+      "failures": [],
+      "summary": {
+        "wall_seconds": {
+          "median": 1.2098989229998551,
+          "min": 1.1908174260001942,
+          "max": 1.222988107999754,
+          "spread": 0.03217068199955975
+        },
+        "throughput_rps": {
+          "median": 33.06061294841304,
+          "min": 32.70677755437998,
+          "max": 33.59037172839749,
+          "spread": 0.8835941740175102
+        },
+        "mean_latency_seconds": {
+          "median": 0.684027575,
+          "min": 0.683583025,
+          "max": 0.686774225,
+          "spread": 0.0031911999999999496
+        },
+        "p95_latency_seconds": {
+          "median": 1.0114514000000001,
+          "min": 1.0102943500000001,
+          "max": 1.0142934000000001,
+          "spread": 0.003999050000000004
+        },
+        "successful_responses": {
+          "median": 36,
+          "min": 36,
+          "max": 36,
+          "spread": 0
+        },
+        "errors": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "spread": 0
+        },
+        "peak_rss_kib": {
+          "median": 42720,
+          "min": 42628,
+          "max": 42892,
+          "spread": 264
+        },
+        "result_order_consistent": true,
+        "body_consistency_count_median": 40
+      }
+    },
+    {
+      "engine": "httpx",
+      "workload_size": 40,
+      "server_delay_ms": 500,
+      "warmup": {
+        "warmup_returncode": 0,
+        "warmup_stderr": ""
+      },
+      "samples": [
+        {
+          "engine": "httpx",
+          "wall_seconds": 1.3985851840002397,
+          "throughput_rps": 28.60033157622321,
+          "mean_latency_seconds": 0.7272422749999999,
+          "p95_latency_seconds": 1.08990125,
+          "successful_responses": 36,
+          "errors": 0,
+          "result_order_consistent": true,
+          "body_consistency_count": 40,
+          "peak_rss_kib": 38332
+        },
+        {
+          "engine": "httpx",
+          "wall_seconds": 1.2834784579999905,
+          "throughput_rps": 31.165306866412788,
+          "mean_latency_seconds": 0.735860425,
+          "p95_latency_seconds": 1.10381635,
+          "successful_responses": 36,
+          "errors": 0,
+          "result_order_consistent": true,
+          "body_consistency_count": 40,
+          "peak_rss_kib": 38348
+        },
+        {
+          "engine": "httpx",
+          "wall_seconds": 1.2796267139997326,
+          "throughput_rps": 31.259116086262292,
+          "mean_latency_seconds": 0.736201975,
+          "p95_latency_seconds": 1.10178315,
+          "successful_responses": 36,
+          "errors": 0,
+          "result_order_consistent": true,
+          "body_consistency_count": 40,
+          "peak_rss_kib": 38384
+        },
+        {
+          "engine": "httpx",
+          "wall_seconds": 1.2863911420004115,
+          "throughput_rps": 31.094741477928494,
+          "mean_latency_seconds": 0.731045825,
+          "p95_latency_seconds": 1.10562415,
+          "successful_responses": 36,
+          "errors": 0,
+          "result_order_consistent": true,
+          "body_consistency_count": 40,
+          "peak_rss_kib": 38340
+        },
+        {
+          "engine": "httpx",
+          "wall_seconds": 1.2837832420000268,
+          "throughput_rps": 31.157907886134538,
+          "mean_latency_seconds": 0.727507275,
+          "p95_latency_seconds": 1.0941964000000002,
+          "successful_responses": 36,
+          "errors": 0,
+          "result_order_consistent": true,
+          "body_consistency_count": 40,
+          "peak_rss_kib": 38348
+        }
+      ],
+      "failures": [],
+      "summary": {
+        "wall_seconds": {
+          "median": 1.2837832420000268,
+          "min": 1.2796267139997326,
+          "max": 1.3985851840002397,
+          "spread": 0.11895847000050708
+        },
+        "throughput_rps": {
+          "median": 31.157907886134538,
+          "min": 28.60033157622321,
+          "max": 31.259116086262292,
+          "spread": 2.6587845100390837
+        },
+        "mean_latency_seconds": {
+          "median": 0.731045825,
+          "min": 0.7272422749999999,
+          "max": 0.736201975,
+          "spread": 0.008959700000000015
+        },
+        "p95_latency_seconds": {
+          "median": 1.10178315,
+          "min": 1.08990125,
+          "max": 1.10562415,
+          "spread": 0.015722899999999873
+        },
+        "successful_responses": {
+          "median": 36,
+          "min": 36,
+          "max": 36,
+          "spread": 0
+        },
+        "errors": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "spread": 0
+        },
+        "peak_rss_kib": {
+          "median": 38348,
+          "min": 38332,
+          "max": 38384,
+          "spread": 52
+        },
+        "result_order_consistent": true,
+        "body_consistency_count_median": 40
+      }
+    }
+  ]
+}
