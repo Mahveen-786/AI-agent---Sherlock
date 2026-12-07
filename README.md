@@ -89,3 +89,15 @@ The Git history preserves the implementation branches, testing work, and integra
 **Current integration branch:** `project-sherlock`
 
 **Status:** Experimental engineering and benchmarking project.
+
+## Multi-Agent Workflow
+
+This project was developed through a human-led, multi-agent engineering
+workflow involving four specialized AI agents.
+
+The workflow covered research, parallel implementation, independent
+testing, benchmarking and controlled Git integration.
+
+See **[Multi-Agent Engineering Workflow](docs/AGENT_WORKFLOW.md)**
+for the agent responsibilities, task decomposition, Git worktree
+strategy, orchestration process and engineering evidence.
